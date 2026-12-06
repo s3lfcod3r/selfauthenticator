@@ -5,6 +5,10 @@ Neueste Version zuerst. Versionen und Daten stammen aus den Git-Tags dieses Repo
 
 ---
 
+## 2.7.1 · Dec 2026 🔒
+- 🇬🇧 Android app only: signed with its **own release key** instead of the debug key. Uninstall the old app once and install 2.7.1 (sign in again; your accounts come back from your server). Requires SelfStore 1.5.12.
+- 🇩🇪 Nur Android-App: mit einem **eigenen Release-Schlüssel** statt dem Debug-Schlüssel signiert. Die alte App einmal deinstallieren und 2.7.1 installieren (neu anmelden; die Konten kommen von deinem Server zurück). Braucht SelfStore 1.5.12.
+
 ## 2.7.0 · Dec 2026 🔒
 - 🇬🇧 Security hardening: the app refuses weak key parameters from the server, **locking signs you out on the server**, the vault **locks itself after 5 minutes** of inactivity, broken values from QR codes or backups are rejected, and fonts are now served locally (no more Google Fonts).
 - 🇩🇪 Sicherheits-Härtung: die App lehnt schwache Schlüssel-Parameter vom Server ab, **Sperren meldet auch beim Server ab**, der Tresor **sperrt sich nach 5 Minuten** ohne Benutzung selbst, kaputte Werte aus QR-Codes oder Backups werden abgewiesen und die Schriften kommen jetzt vom eigenen Server (kein Google Fonts mehr).
