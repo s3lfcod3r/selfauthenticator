@@ -34,4 +34,7 @@ export const en2: Record<string, string> = {
   "Tresor erstellen": "Create vault",
   "Unbekannter Fehler": "Unknown error",
   "Ungültige otpauth-URI": "Invalid otpauth URI",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Server reports insecure key parameters – sign-in aborted.",
+  "Backup enthält keine gültigen Konten.": "The backup contains no valid accounts.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Invalid account data (secret, algorithm, digits or period).",
 };

@@ -27,7 +27,7 @@ export function AddAccount({ onAdd, onClose }: Props) {
     try {
       onAdd(parseOtpauthUri(uri));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Ungültige otpauth-URI"));
+      setError(e instanceof Error ? t(e.message) : t("Ungültige otpauth-URI"));
     }
   }
 
@@ -104,7 +104,7 @@ export function AddAccount({ onAdd, onClose }: Props) {
               </div>
             </>
           ) : (
-            <QrScan onText={(txt) => { setUri(txt); try { onAdd(parseOtpauthUri(txt)); } catch (e) { setError(e instanceof Error ? e.message : t("QR ungültig")); setTab("uri"); } }} onError={(m) => { setError(m); setTab("uri"); }} onClose={onClose} />
+            <QrScan onText={(txt) => { setUri(txt); try { onAdd(parseOtpauthUri(txt)); } catch (e) { setError(e instanceof Error ? t(e.message) : t("QR ungültig")); setTab("uri"); } }} onError={(m) => { setError(m); setTab("uri"); }} onClose={onClose} />
           ))}
       </div>
     </div>

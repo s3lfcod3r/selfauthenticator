@@ -6,7 +6,7 @@
 *Selbstgehosteter Zero-Knowledge-Tresor für 2FA / TOTP — deine eigene Alternative zu Synology Secure SignIn, Authy & Co.*
 
 [![Build](https://github.com/s3lfcod3r/selfauthenticator/actions/workflows/docker.yml/badge.svg)](https://github.com/s3lfcod3r/selfauthenticator/actions/workflows/docker.yml)
-![Version](https://img.shields.io/badge/version-2.6.1-33A78C)
+![Version](https://img.shields.io/badge/version-2.7.0-33A78C)
 ![License](https://img.shields.io/badge/license-All%20rights%20reserved-8A9CAA)
 ![Backend](https://img.shields.io/badge/backend-FastAPI-1F7763)
 ![Web](https://img.shields.io/badge/web-React%20PWA-43D3AD)

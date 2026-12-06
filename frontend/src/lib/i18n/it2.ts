@@ -34,4 +34,7 @@ export const it2: Record<string, string> = {
   "Tresor erstellen": "Crea cassaforte",
   "Unbekannter Fehler": "Errore sconosciuto",
   "Ungültige otpauth-URI": "URI otpauth non valido",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Il server indica parametri di chiave non sicuri – accesso annullato.",
+  "Backup enthält keine gültigen Konten.": "Il backup non contiene account validi.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Dati dell'account non validi (segreto, algoritmo, cifre o periodo).",
 };

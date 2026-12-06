@@ -34,4 +34,7 @@ export const fr2: Record<string, string> = {
   "Tresor erstellen": "Créer le coffre",
   "Unbekannter Fehler": "Erreur inconnue",
   "Ungültige otpauth-URI": "URI otpauth invalide",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Le serveur indique des paramètres de clé non sûrs – connexion annulée.",
+  "Backup enthält keine gültigen Konten.": "La sauvegarde ne contient aucun compte valide.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Données de compte invalides (secret, algorithme, chiffres ou période).",
 };

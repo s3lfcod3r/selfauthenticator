@@ -22,12 +22,12 @@ from .core.ratelimit import limiter
 settings = get_settings()
 
 # CSP für die PWA. 'wasm-unsafe-eval' ist nötig, weil libsodium per WebAssembly
-# läuft; Google-Fonts-Hosts sind explizit erlaubt.
+# läuft. Schriften werden selbst ausgeliefert (keine Google-Fonts-Hosts mehr).
 _CSP = (
     "default-src 'self'; "
     "script-src 'self' 'wasm-unsafe-eval'; "
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-    "font-src 'self' https://fonts.gstatic.com; "
+    "style-src 'self' 'unsafe-inline'; "
+    "font-src 'self' data:; "
     "img-src 'self' data:; "
     "connect-src 'self'; "
     "worker-src 'self'; "
@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title=settings.app_name, version="2.6.1", lifespan=lifespan)
+app = FastAPI(title=settings.app_name, version="2.7.0", lifespan=lifespan)
 
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
@@ -75,7 +75,7 @@ app.include_router(vault.router)
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "app": settings.app_name, "version": "2.6.1"}
+    return {"status": "ok", "app": settings.app_name, "version": "2.7.0"}
 
 
 # Gebautes Frontend ausliefern (im Container unter ./frontend/dist).

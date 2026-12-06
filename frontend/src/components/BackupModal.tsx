@@ -45,7 +45,7 @@ export function BackupModal({ entries, onImport, onClose }: Props) {
       URL.revokeObjectURL(url);
       setInfo(t("Backup heruntergeladen. Datei UND Passwort sicher aufbewahren."));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Export fehlgeschlagen"));
+      setError(e instanceof Error ? t(e.message) : t("Export fehlgeschlagen"));
     } finally {
       setBusy(false);
     }
@@ -69,7 +69,7 @@ export function BackupModal({ entries, onImport, onClose }: Props) {
       const list = await parseBackup(fileText, pw);
       onImport(list);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Import fehlgeschlagen"));
+      setError(e instanceof Error ? t(e.message) : t("Import fehlgeschlagen"));
     } finally {
       setBusy(false);
     }

@@ -34,4 +34,7 @@ export const da2: Record<string, string> = {
   "Tresor erstellen": "Opret boks",
   "Unbekannter Fehler": "Ukendt fejl",
   "Ungültige otpauth-URI": "Ugyldig otpauth-URI",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Serveren angiver usikre nøgleparametre – login afbrudt.",
+  "Backup enthält keine gültigen Konten.": "Sikkerhedskopien indeholder ingen gyldige konti.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Ugyldige kontodata (hemmelighed, algoritme, cifre eller periode).",
 };

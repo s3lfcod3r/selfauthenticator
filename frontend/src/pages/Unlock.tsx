@@ -53,7 +53,7 @@ export function Unlock({ onUnlocked, busy, externalError }: Props) {
       onUnlocked(session);
     } catch (err) {
       if (err instanceof ApiError) setError(err.message);
-      else setError(err instanceof Error ? err.message : t("Unbekannter Fehler"));
+      else setError(err instanceof Error ? t(err.message) : t("Unbekannter Fehler"));
     } finally {
       setWorking(false);
     }
@@ -134,7 +134,7 @@ export function Unlock({ onUnlocked, busy, externalError }: Props) {
             )}
           </div>
         )}
-        <p className="app-version">v2.6.1</p>
+        <p className="app-version">v2.7.0</p>
       </form>
     </div>
   );

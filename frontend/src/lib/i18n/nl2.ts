@@ -34,4 +34,7 @@ export const nl2: Record<string, string> = {
   "Tresor erstellen": "Kluis aanmaken",
   "Unbekannter Fehler": "Onbekende fout",
   "Ungültige otpauth-URI": "Ongeldige otpauth-URI",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Server meldt onveilige sleutelparameters – aanmelden afgebroken.",
+  "Backup enthält keine gültigen Konten.": "De back-up bevat geen geldige accounts.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Ongeldige accountgegevens (geheim, algoritme, cijfers of periode).",
 };

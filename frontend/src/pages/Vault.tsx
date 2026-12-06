@@ -98,7 +98,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
         );
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Tresor konnte nicht neu geladen werden"));
+      setError(e instanceof Error ? t(e.message) : t("Tresor konnte nicht neu geladen werden"));
     }
   }
 
@@ -122,7 +122,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
       try {
         data = parseOtpauthUri(uri);
       } catch (e) {
-        setError(e instanceof Error ? e.message : t("QR ungültig"));
+        setError(e instanceof Error ? t(e.message) : t("QR ungültig"));
         return;
       }
       // entriesRef statt Closure -> immer aktueller Stand für die order-Berechnung.
@@ -131,7 +131,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
       setError(null);
       addEntry(session.vaultKey, { ...data, order })
         .then((entry) => setEntries((prev) => [...prev, entry]))
-        .catch((e) => setError(e instanceof Error ? e.message : t("Hinzufügen fehlgeschlagen")));
+        .catch((e) => setError(e instanceof Error ? t(e.message) : t("Hinzufügen fehlgeschlagen")));
     };
     return () => {
       delete w.__selfauthOnScan;
@@ -161,7 +161,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
       setEntries((prev) => [...prev, entry]);
       setAdding(false);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Hinzufügen fehlgeschlagen"));
+      setError(e instanceof Error ? t(e.message) : t("Hinzufügen fehlgeschlagen"));
     }
   }
 
@@ -174,7 +174,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
       await deleteEntry(id);
       setEntries((prev) => prev.filter((e) => e.id !== id));
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Löschen fehlgeschlagen"));
+      setError(e instanceof Error ? t(e.message) : t("Löschen fehlgeschlagen"));
     }
   }
 
@@ -217,7 +217,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
       setEntries((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
       setEditing(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Speichern fehlgeschlagen"));
+      setError(e instanceof Error ? t(e.message) : t("Speichern fehlgeschlagen"));
     }
   }
 
@@ -233,7 +233,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
     } catch (e) {
       // Betroffenen Eintrag frisch vom Server holen statt einen möglicherweise
       // veralteten Wert zurückzuschreiben (vermeidet Divergenz bei 409).
-      setError(e instanceof Error ? e.message : t("Anheften fehlgeschlagen"));
+      setError(e instanceof Error ? t(e.message) : t("Anheften fehlgeschlagen"));
       await reloadEntries();
     }
   }
@@ -288,7 +288,7 @@ export function VaultView({ session, entries, setEntries, onLock, failedCount = 
           const updated = await updateEntry(session.vaultKey, e, { order: e.data.order });
           setEntries((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
         } catch (err) {
-          setError(err instanceof Error ? err.message : t("Reihenfolge speichern fehlgeschlagen"));
+          setError(err instanceof Error ? t(err.message) : t("Reihenfolge speichern fehlgeschlagen"));
           // Bei Versionskonflikt (409) driftet der lokale Stand dauerhaft ab ->
           // frisch vom Server laden und Rest der Schleife abbrechen.
           if (err instanceof ApiError && err.status === 409) {

@@ -5,6 +5,10 @@ Neueste Version zuerst. Versionen und Daten stammen aus den Git-Tags dieses Repo
 
 ---
 
+## 2.7.0 · Dec 2026 🔒
+- 🇬🇧 Security hardening: the app refuses weak key parameters from the server, **locking signs you out on the server**, the vault **locks itself after 5 minutes** of inactivity, broken values from QR codes or backups are rejected, and fonts are now served locally (no more Google Fonts).
+- 🇩🇪 Sicherheits-Härtung: die App lehnt schwache Schlüssel-Parameter vom Server ab, **Sperren meldet auch beim Server ab**, der Tresor **sperrt sich nach 5 Minuten** ohne Benutzung selbst, kaputte Werte aus QR-Codes oder Backups werden abgewiesen und die Schriften kommen jetzt vom eigenen Server (kein Google Fonts mehr).
+
 ## 2.6.1 · Jul 2026
 - 🇬🇧 The **code digits** now take the colour of the expiry traffic light (teal / yellow / red).
 - 🇩🇪 Die **Code-Ziffern** färben sich jetzt nach der Ablauf-Ampel (Türkis / Gelb / Rot).

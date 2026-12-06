@@ -34,4 +34,7 @@ export const pt2: Record<string, string> = {
   "Tresor erstellen": "Criar cofre",
   "Unbekannter Fehler": "Erro desconhecido",
   "Ungültige otpauth-URI": "URI otpauth inválido",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "O servidor indica parâmetros de chave inseguros – início de sessão cancelado.",
+  "Backup enthält keine gültigen Konten.": "A cópia de segurança não contém contas válidas.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Dados de conta inválidos (segredo, algoritmo, dígitos ou período).",
 };

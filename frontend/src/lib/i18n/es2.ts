@@ -34,4 +34,7 @@ export const es2: Record<string, string> = {
   "Tresor erstellen": "Crear la caja fuerte",
   "Unbekannter Fehler": "Error desconocido",
   "Ungültige otpauth-URI": "URI otpauth no válido",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "El servidor indica parámetros de clave inseguros: inicio de sesión cancelado.",
+  "Backup enthält keine gültigen Konten.": "La copia de seguridad no contiene cuentas válidas.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Datos de cuenta no válidos (secreto, algoritmo, dígitos o periodo).",
 };

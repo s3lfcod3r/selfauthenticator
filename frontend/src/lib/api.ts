@@ -93,4 +93,5 @@ export const api = {
   upsert: (body: { id: string; ciphertext: string; base_revision?: number }) =>
     req<EntryOut>("/vault", { method: "POST", body: JSON.stringify(body) }),
   remove: (id: string) => req<EntryOut>(`/vault/${id}`, { method: "DELETE" }),
+  logout: () => req<{ ok: boolean }>("/auth/logout", { method: "POST" }),
 };

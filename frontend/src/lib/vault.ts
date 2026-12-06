@@ -6,6 +6,23 @@ import { setClockOffsetFromServerTime, type TotpData } from "./totp";
 
 const DEFAULT_MEM_KIB = 65536;
 const DEFAULT_OPS = 3;
+// Untergrenzen für die KDF-Parameter, die der Server bei /prelogin meldet. Ein
+// kompromittierter Server (oder ein Mann in der Mitte) könnte sonst sehr schwache
+// Werte vorgeben und so das Master-Passwort offline leicht knackbar machen.
+const MIN_MEM_KIB = 65536;
+const MIN_OPS = 3;
+const MAX_MEM_KIB = 1048576;
+const MAX_OPS = 20;
+
+function checkKdfParams(memKib: number, ops: number): void {
+  const ok =
+    Number.isInteger(memKib) && Number.isInteger(ops) &&
+    memKib >= MIN_MEM_KIB && memKib <= MAX_MEM_KIB &&
+    ops >= MIN_OPS && ops <= MAX_OPS;
+  if (!ok) {
+    throw new Error("Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.");
+  }
+}
 
 export interface DecryptedEntry {
   id: string;
@@ -26,6 +43,7 @@ function randomId(): string {
 
 export async function unlock(email: string, password: string): Promise<Session> {
   const pre = await api.prelogin(email);
+  checkKdfParams(pre.kdf_mem_kib, pre.kdf_ops);
   const masterKey = await deriveMasterKey(password, pre.kdf_salt, pre.kdf_mem_kib, pre.kdf_ops);
   try {
     const authHash = await deriveAuthHash(masterKey, password);

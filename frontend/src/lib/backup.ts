@@ -2,7 +2,7 @@
 // zur nativen App: Argon2id(password, salt) -> Key, XChaCha20-Poly1305(JSON der
 // TotpData-Liste). Datei = JSON mit salt + data (nonce||ciphertext, base64).
 import { decryptJson, deriveMasterKey, encryptJson, generateSalt } from "./crypto";
-import type { TotpData } from "./totp";
+import { validateTotpData, type TotpData } from "./totp";
 import type { DecryptedEntry } from "./vault";
 
 const FORMAT = "selfauth-backup";
@@ -60,11 +60,25 @@ export async function parseBackup(text: string, password: string): Promise<TotpD
   const memKib = clamp(file.mem_kib, MIN_MEM_KIB, MAX_MEM_KIB, MEM_KIB);
   const ops = clamp(file.ops, MIN_OPS, MAX_OPS, OPS);
   const key = await deriveMasterKey(password, file.salt, memKib, ops);
+  let list: TotpData[];
   try {
-    const list = await decryptJson<TotpData[]>(file.data, key);
+    list = await decryptJson<TotpData[]>(file.data, key);
     if (!Array.isArray(list)) throw new Error("bad");
-    return list;
   } catch {
     throw new Error("Falsches Backup-Passwort oder beschädigte Datei.");
   }
+  // Jeden Eintrag prüfen; kaputte/manipulierte Einträge werden übersprungen.
+  const valid: TotpData[] = [];
+  for (const item of list) {
+    try {
+      valid.push(validateTotpData(item));
+    } catch {
+      /* ungültiger Eintrag -> überspringen */
+    }
+  }
+  if (valid.length === 0) throw new Error("Backup enthält keine gültigen Konten.");
+  if (valid.length < list.length) {
+    console.warn(`[SelfAuth] ${list.length - valid.length} ungültige Backup-Einträge übersprungen.`);
+  }
+  return valid;
 }

@@ -34,4 +34,7 @@ export const el2: Record<string, string> = {
   "Tresor erstellen": "Δημιουργία θησαυροφυλακίου",
   "Unbekannter Fehler": "Άγνωστο σφάλμα",
   "Ungültige otpauth-URI": "Μη έγκυρο otpauth URI",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Ο διακομιστής αναφέρει μη ασφαλείς παραμέτρους κλειδιού – η σύνδεση ακυρώθηκε.",
+  "Backup enthält keine gültigen Konten.": "Το αντίγραφο ασφαλείας δεν περιέχει έγκυρους λογαριασμούς.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Μη έγκυρα στοιχεία λογαριασμού (μυστικό, αλγόριθμος, ψηφία ή περίοδος).",
 };

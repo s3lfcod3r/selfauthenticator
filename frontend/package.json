@@ -1,7 +1,7 @@
 {
   "name": "selfauthenticator-web",
   "private": true,
-  "version": "2.6.1",
+  "version": "2.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/exo-2": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.0",
     "@zxing/browser": "^0.1.5",
     "libsodium-wrappers-sumo": "^0.7.15",
     "otpauth": "^9.3.6",

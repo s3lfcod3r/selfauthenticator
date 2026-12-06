@@ -34,4 +34,7 @@ export const cs2: Record<string, string> = {
   "Tresor erstellen": "Vytvořit trezor",
   "Unbekannter Fehler": "Neznámá chyba",
   "Ungültige otpauth-URI": "Neplatné otpauth URI",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Server hlásí nebezpečné parametry klíče – přihlášení zrušeno.",
+  "Backup enthält keine gültigen Konten.": "Záloha neobsahuje žádné platné účty.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Neplatné údaje účtu (tajný klíč, algoritmus, číslice nebo perioda).",
 };

@@ -34,4 +34,7 @@ export const sv2: Record<string, string> = {
   "Tresor erstellen": "Skapa valv",
   "Unbekannter Fehler": "Okänt fel",
   "Ungültige otpauth-URI": "Ogiltig otpauth-URI",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Servern anger osäkra nyckelparametrar – inloggningen avbröts.",
+  "Backup enthält keine gültigen Konten.": "Säkerhetskopian innehåller inga giltiga konton.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Ogiltiga kontouppgifter (hemlighet, algoritm, siffror eller period).",
 };

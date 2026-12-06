@@ -22,11 +22,21 @@ export interface TotpData {
 // Serverzeit gerechnet, damit eine falsch gestellte Geräteuhr keine ungültigen
 // TOTP-Codes erzeugt. Wird nach jedem Vault-Load aus server_time gesetzt.
 let clockOffsetMs = 0;
+// Höchstens so viel Abweichung wird vom Server übernommen. Größere Sprünge
+// ignorieren wir: ein manipulierter Server könnte sonst die Uhr weit vorstellen
+// und Codes für die Zukunft erzeugen lassen.
+const MAX_CLOCK_OFFSET_MS = 5 * 60 * 1000;
 
 export function setClockOffsetFromServerTime(serverTimeIso: string): void {
   const server = Date.parse(serverTimeIso);
   if (Number.isNaN(server)) return; // ungültige Angabe -> Offset unverändert lassen
-  clockOffsetMs = server - Date.now();
+  const offset = server - Date.now();
+  if (Math.abs(offset) > MAX_CLOCK_OFFSET_MS) {
+    console.warn("[SelfAuth] Server-Uhr weicht mehr als 5 Minuten ab – wird ignoriert.");
+    clockOffsetMs = 0;
+    return;
+  }
+  clockOffsetMs = offset;
 }
 
 // Aktuelle, um den Server-Offset korrigierte Zeit in Millisekunden.
@@ -38,17 +48,43 @@ export function normalizeSecret(raw: string): string {
   return raw.replace(/\s/g, "").toUpperCase();
 }
 
+const ALLOWED_ALGORITHMS = ["SHA1", "SHA256", "SHA512"];
+
+// Prüft Werte aus nicht vertrauenswürdigen Quellen (QR-Code, URI, Backup-Datei).
+// Ohne diese Grenzen könnte z. B. period=0 jede Code-Berechnung abstürzen lassen.
+export const INVALID_ACCOUNT_MSG = "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).";
+
+export function validateTotpData(d: TotpData): TotpData {
+  const bad = () => new Error(INVALID_ACCOUNT_MSG);
+  if (!d || typeof d.secret !== "string" || !validSecret(d.secret)) throw bad();
+  const algorithm = String(d.algorithm || "SHA1").toUpperCase();
+  if (!ALLOWED_ALGORITHMS.includes(algorithm)) throw bad();
+  const digits = d.digits ?? 6;
+  if (!Number.isInteger(digits) || digits < 4 || digits > 10) throw bad();
+  const period = d.period ?? 30;
+  if (!Number.isInteger(period) || period < 5 || period > 300) throw bad();
+  return {
+    ...d,
+    issuer: String(d.issuer ?? "").slice(0, 200),
+    label: String(d.label ?? "").slice(0, 200),
+    secret: normalizeSecret(d.secret),
+    algorithm,
+    digits,
+    period,
+  };
+}
+
 export function parseOtpauthUri(uri: string): TotpData {
   const o = URI.parse(uri.trim());
   if (!(o instanceof TOTP)) throw new Error("Nur TOTP wird unterstützt (kein HOTP).");
-  return {
+  return validateTotpData({
     issuer: o.issuer ?? "",
     label: o.label ?? "",
     secret: o.secret.base32,
     algorithm: o.algorithm,
     digits: o.digits,
     period: o.period,
-  };
+  });
 }
 
 function makeTotp(d: TotpData): TOTP {

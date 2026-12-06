@@ -34,4 +34,7 @@ export const pl2: Record<string, string> = {
   "Tresor erstellen": "Utwórz sejf",
   "Unbekannter Fehler": "Nieznany błąd",
   "Ungültige otpauth-URI": "Nieprawidłowy URI otpauth",
+  "Server meldet unsichere Schlüssel-Parameter – Anmeldung abgebrochen.": "Serwer zgłasza niebezpieczne parametry klucza – logowanie przerwane.",
+  "Backup enthält keine gültigen Konten.": "Kopia zapasowa nie zawiera prawidłowych kont.",
+  "Ungültige Kontodaten (Secret, Algorithmus, Ziffern oder Laufzeit).": "Nieprawidłowe dane konta (sekret, algorytm, cyfry lub okres).",
 };

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Unlock } from "./pages/Unlock";
 import { VaultView } from "./pages/Vault";
 import { loadEntries, type DecryptedEntry, type Session } from "./lib/vault";
-import { getToken, setToken } from "./lib/api";
+import { api, getToken, setToken } from "./lib/api";
 import { keyFromB64, keyToB64 } from "./lib/crypto";
 import { nativeClearVaultKey, nativeGetVaultKey, nativeSaveVaultKey } from "./lib/native";
 import { useLang } from "./lib/i18n";
@@ -35,18 +35,44 @@ export function App() {
         /* kein nativer Host */
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : t("Konnte Tresor nicht laden"));
+      setError(e instanceof Error ? t(e.message) : t("Konnte Tresor nicht laden"));
       setPhase("locked");
     }
   }, []);
 
   const lock = useCallback(() => {
+    // Token beim Server widerrufen (Fehler egal — lokal wird trotzdem gesperrt).
+    if (getToken()) api.logout().catch(() => undefined);
     setToken(null);
     nativeClearVaultKey();
     setSession(null);
     setEntries([]);
     setPhase("locked");
   }, []);
+
+  // Auto-Sperre: nach 5 Minuten ohne Eingabe (oder 5 Minuten im Hintergrund)
+  // wird der Tresor gesperrt, damit er in einem offen vergessenen Tab nicht
+  // dauerhaft entschlüsselt bleibt.
+  useEffect(() => {
+    if (phase !== "unlocked") return;
+    const IDLE_MS = 5 * 60 * 1000;
+    let last = Date.now();
+    const touch = () => {
+      last = Date.now();
+    };
+    const events = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
+    events.forEach((ev) => window.addEventListener(ev, touch, { passive: true }));
+    const check = () => {
+      if (Date.now() - last > IDLE_MS) lock();
+    };
+    const id = window.setInterval(check, 15000);
+    document.addEventListener("visibilitychange", check);
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, touch));
+      window.clearInterval(id);
+      document.removeEventListener("visibilitychange", check);
+    };
+  }, [phase, lock]);
 
   // Biometrie-Unlock (native App): Fingerabdruck gibt den gespeicherten Vault-Key
   // frei -> direkter Einstieg ohne Master-Passwort, sofern das Token noch gilt.
