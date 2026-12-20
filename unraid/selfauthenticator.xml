@@ -6,7 +6,7 @@
   <Project>https://github.com/s3lfcod3r/selfauthenticator</Project>
   <Support>https://github.com/s3lfcod3r/selfauthenticator/issues</Support>
   <Overview>Self-hosted, zero-knowledge 2FA / TOTP vault - your own alternative to Synology Secure SignIn or Authy. Stores TOTP secrets end-to-end encrypted (Argon2id + XChaCha20-Poly1305); the server only ever sees ciphertext. Single Docker container with SQLite - no external database. The web UI is an installable PWA.</Overview>
-  <Category>Security: Tools:</Category>
+  <Category>Security:Tools:</Category>
   <WebUI>http://[IP]:[PORT:8091]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/s3lfcod3r/unraid-templates/main/templates/selfauthenticator.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/s3lfcod3r/selfauthenticator/main/assets/icon.png</Icon>
